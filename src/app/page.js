@@ -4,24 +4,27 @@ import styles from "./page.module.css";
 
 export default function Home() {
   const [data, setData] = useState([]);
-
-  const getData = async () => {
-    try {
-      const res = await fetch(
-        "https://restcountries.com/v3.1/independent?status=true"
-      );
-      const response = await res.json();
-      setData(response);
-    } catch (error) {
-      console.log("error", error);
-    }
-  };
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const getData = async () => {
+      try {
+        const res = await fetch(
+          "https://restcountries.com/v3.1/independent?status=true"
+        );
+        const response = await res.json();
+        setData(response);
+      } catch (error) {
+        console.log("error", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     getData();
   }, []);
 
-  if (data.length < 1) {
+  if (loading) {
     return <div>Loading ...</div>;
   }
 
@@ -29,13 +32,20 @@ export default function Home() {
     <div>
       <div className={styles.header}>
         <h1>All Countries</h1>
-        <input placeholder="Working on this!" />
+        <input placeholder="Search (coming soon!)" />
       </div>
+
       <div className={styles.countryGrid}>
         {data.map((country) => (
           <div key={country.cca3} className={styles.countrycard}>
-            <img src={country.flags.png} alt={country.flags.alt} />
+            <img
+              src={country.flags?.png}
+              alt={country.flags?.alt || country.name.common}
+            />
             <p className={styles.countryName}>{country.name.common}</p>
+            <p>Capital: {country.capital?.[0] || "N/A"}</p>
+            <p>Population: {country.population.toLocaleString()}</p>
+            <p>Area: {country.area.toLocaleString()} km²</p>
           </div>
         ))}
       </div>

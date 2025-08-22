@@ -47,3 +47,21 @@
   font-weight: bold;
   color: #333;
 }
+.searchInput {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.loading,
+.error {
+  text-align: center;
+  font-size: 18px;
+  margin-top: 40px;
+}
+
+.flag {
+  width: 100px;
+  border-radius: 8px;
+}
