@@ -5,6 +5,11 @@ import styles from "./page.module.css";
 export default function Home() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const handleInputChange = (e) => {
+    setSearchQuery(e.target.value.toLowerCase());
+  };
 
   useEffect(() => {
     const getData = async () => {
@@ -28,15 +33,24 @@ export default function Home() {
     return <div>Loading ...</div>;
   }
 
+  const filteredCountries = data.filter((country) =>
+    country.name.common.toLowerCase().includes(searchQuery)
+  );
+
   return (
     <div>
       <div className={styles.header}>
         <h1>All Countries</h1>
-        <input placeholder="Search (coming soon!)" />
+        <input
+          type="text"
+          placeholder="Search by country..."
+          value={searchQuery}
+          onChange={handleInputChange}
+        />
       </div>
 
       <div className={styles.countryGrid}>
-        {data.map((country) => (
+        {filteredCountries.map((country) => (
           <div key={country.cca3} className={styles.countrycard}>
             <img
               src={country.flags?.png}
